@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: medtayanch
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /models/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /k/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /img/*
+        name: Cache-Control
+        value: public, max-age=604800

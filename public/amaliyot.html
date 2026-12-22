@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muolaja trenajyori — MedTayanch</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<style>body{margin:0;background:#070b16}</style>
+</head>
+<body>
+<div id="h"></div>
+<script src="js/lite.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/yukla.js"></script>
+<script src="data/practice3d_data.js"></script>
+<script src="data/amal3d_nuqta.js"></script>
+<script src="data/amal3d.js"></script>
+<script src="js/amal3d.js"></script>
+<script src="js/amal_ui.js"></script>
+<script>
+let t = null;
+const boshla = id => { t?.stop(); const x = document.createElement("div"); document.getElementById("h").replaceChildren(x); t = MedAmal(x, id, { onRetry: boshla }); };
+boshla(new URLSearchParams(location.search).get("id"));
+</script>
+</body>
+</html>

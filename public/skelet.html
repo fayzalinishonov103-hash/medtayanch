@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTayanch: 3D anatomiya atlasi</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<style>body{margin:0;background:#070b16}</style>
+</head>
+<body>
+<div id="h"></div>
+<script src="js/lite.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/yukla.js"></script>
+<script src="data/medical_data.js"></script>
+<script src="data/nomlar.js"></script>
+<script src="js/ko3d.js"></script>
+<script src="js/atlas3d.js"></script>
+<script>
+const h = document.getElementById("h"), p = Object.fromEntries(new URLSearchParams(location.search));
+const boshla = () => { const x = document.createElement("div"); h.replaceChildren(x); MedYukla.uch(true).then(() => MedAtlas(x, p).ready).catch(() => MedYukla.karta(h, { nom: "3D atlas", qayta: boshla })); };
+boshla();
+</script>
+</body>
+</html>
